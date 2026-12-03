@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  backend:
+    image: my-spring-boot-app:latest
+    container_name: spring-backend
+    ports:
+      # Chỉ bind vào loopback 127.0.0.1 thay vì 0.0.0.0 để không bypass UFW
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
